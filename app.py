@@ -43,12 +43,14 @@ def update_event(event_id):
 # Remove an event from the list
 @app.route("/events/<int:event_id>", methods=["DELETE"])
 def delete_event(event_id):
-    # TODO: Task 2 - Design and Develop the Code
-
-    # TODO: Task 3 - Implement the Loop and Process Each Element
-
-    # TODO: Task 4 - Return and Handle Results
-    pass
+    global events
+    event = next((e for e in events if e.id == event_id), None)
+    if not event:
+        return ("Event not found", 404)
+    else:
+        events = [e for e in events if e.id != event_id]
+        return jsonify("Event deleted"), 204
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
