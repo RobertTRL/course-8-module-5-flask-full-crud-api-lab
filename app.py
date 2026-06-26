@@ -21,12 +21,11 @@ events = [
 # Create a new event from JSON input
 @app.route("/events", methods=["POST"])
 def create_event():
-    # TODO: Task 2 - Design and Develop the Code
-
-    # TODO: Task 3 - Implement the Loop and Process Each Element
-
-    # TODO: Task 4 - Return and Handle Results
-    pass
+    data = request.get_json()
+    new_id = max([e.id for e in events]) + 1 if events else 1
+    new_event = Event(new_id, title=data["title"])
+    events.append(new_event)
+    return jsonify(new_event.to_dict()) , 201
 
 # TODO: Task 1 - Define the Problem
 # Update the title of an existing event
